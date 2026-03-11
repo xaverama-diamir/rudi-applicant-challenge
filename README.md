@@ -2,9 +2,9 @@
 
 For the applicant:
 
-- Clone this project
-- Create a feature branch with your name/alias (whatever you prefer - so that we can associate the branch with you)
+- Fork this project
 - Further information on what to do will be found when you start the dev server
+- Create a Pull Request when you are finished so we can take a look at your solution
 
 ## Development server
 
