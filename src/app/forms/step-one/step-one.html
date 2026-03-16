@@ -1,3 +1,4 @@
+<!--
 <div class="task-info">
   <h2>Challenge: Multi-Step Form Wizard</h2>
 
@@ -35,3 +36,41 @@
     <li>The summary page must display all collected data from both steps</li>
   </ul>
 </div>
+-->
+
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Personal Information</mat-card-title>
+  </mat-card-header>
+
+  <br>
+
+  <mat-card-content>
+    <form [formGroup]="formGroup" novalidate>
+      <app-form-input [formGroup]="formGroup"
+                      [controlName]="'firstName'"
+                      [label]="'First Name'"
+                      [showErrors]="showErrors()"
+                      [isRequired]="true" ></app-form-input>
+
+      <app-form-input [formGroup]="formGroup"
+                      [controlName]="'lastName'"
+                      [label]="'Last Name'"
+                      [showErrors]="showErrors()"
+                      [isRequired]="true" ></app-form-input>
+
+      <app-form-input [formGroup]="formGroup"
+                      [controlName]="'email'"
+                      [label]="'Email'"
+                      [type]="'email'"
+                      [showErrors]="showErrors()"
+                      [isRequired]="true" ></app-form-input>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-flat-button color="primary" (click)="next()">
+      Next
+    </button>
+  </mat-card-actions>
+</mat-card>

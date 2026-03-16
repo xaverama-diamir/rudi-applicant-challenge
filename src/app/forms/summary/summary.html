@@ -1,4 +1,92 @@
-<div class="step-placeholder">
-  <h2>Summary</h2>
-  <p>Display the collected form data here.</p>
-</div>
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Summary</mat-card-title>
+  </mat-card-header>
+
+  <br>
+
+  <mat-card-content>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title-group>
+          <mat-card-title>Personal Information</mat-card-title>
+          <button (click)="editStep1()"
+                  aria-label="Edit"
+                  color="primary"
+                  mat-icon-button>
+            <mat-icon>edit</mat-icon>
+          </button>
+        </mat-card-title-group>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item>
+            <span matListItemTitle>First Name</span>
+            <span matListItemLine>{{ personalData()?.firstName }}</span>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>
+            <span matListItemTitle>Last Name</span>
+            <span matListItemLine>{{ personalData()?.lastName }}</span>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>
+            <span matListItemTitle>Email</span>
+            <span matListItemLine>{{ personalData()?.email }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+
+    <br>
+
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title-group>
+          <mat-card-title>Address</mat-card-title>
+          <button (click)="editStep2()"
+                  aria-label="Edit"
+                  color="primary"
+                  mat-icon-button>
+            <mat-icon>edit</mat-icon>
+          </button>
+        </mat-card-title-group>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item>
+            <span matListItemTitle>Street</span>
+            <span matListItemLine>{{ addressData()?.street }}</span>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>
+            <span matListItemTitle>City</span>
+            <span matListItemLine>{{ addressData()?.city }}</span>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>
+            <span matListItemTitle>Zip Code</span>
+            <span matListItemLine>{{ addressData()?.zipCode }}</span>
+          </mat-list-item>
+          <mat-divider></mat-divider>
+          <mat-list-item>
+            <span matListItemTitle>Country</span>
+            <span matListItemLine>{{
+                addressData()?.country === 'Other'
+                  ? addressData()?.customCountry
+                  : addressData()?.country
+              }}</span>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button (click)="back()" mat-button>Back</button>
+    <button (click)="startOver()" color="primary" mat-flat-button>Start Over</button>
+  </mat-card-actions>
+
+</mat-card>

@@ -1,4 +1,57 @@
-<div class="step-placeholder">
-  <h2>Step 2: Address</h2>
-  <p>Implement the address form here.</p>
-</div>
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Address</mat-card-title>
+  </mat-card-header>
+
+  <br>
+
+  <mat-card-content>
+    <form [formGroup]="formGroup" novalidate>
+
+      <app-form-input [controlName]="'street'"
+                      [formGroup]="formGroup"
+                      [isRequired]="true"
+                      [label]="'Street'"
+                      [showErrors]="showErrors()"></app-form-input>
+
+      <app-form-input [controlName]="'city'"
+                      [formGroup]="formGroup"
+                      [isRequired]="true"
+                      [label]="'City'"
+                      [showErrors]="showErrors()"></app-form-input>
+
+      <app-form-input [controlName]="'zipCode'"
+                      [formGroup]="formGroup"
+                      [isRequired]="true"
+                      [label]="'Zip Code'"
+                      [showErrors]="showErrors()"></app-form-input>
+
+      <mat-form-field appearance="outline" style="width: 100%">
+        <mat-label>Country</mat-label>
+        <mat-select formControlName="country">
+          <mat-option value="Austria">Austria</mat-option>
+          <mat-option value="Germany">Germany</mat-option>
+          <mat-option value="Switzerland">Switzerland</mat-option>
+          <mat-option value="Other">Other</mat-option>
+        </mat-select>
+        @if (showErrors() && formGroup.get('country')?.hasError('required')) {
+          <mat-error>Country is required.</mat-error>
+        }
+      </mat-form-field>
+
+      @if (showOtherCountry()) {
+        <app-form-input [controlName]="'customCountry'"
+                        [formGroup]="formGroup"
+                        [isRequired]="true"
+                        [label]="'Please specify your country'"
+                        [showErrors]="showErrors()"></app-form-input>
+      }
+
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button (click)="back()" mat-button>Back</button>
+    <button (click)="next()" color="primary" mat-flat-button>Next</button>
+  </mat-card-actions>
+</mat-card>
