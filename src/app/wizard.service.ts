@@ -58,4 +58,16 @@ export class WizardService {
     return this.addressInfo;
   }
 
+  isStepOneComplete(): boolean {
+    return this.personalInfo !== null;
+  }
+
+  isStepTwoComplete(): boolean {
+    return this.addressInfo !== null;
+  }
+
+  reset(): void {
+    this.personalInfo = null;
+    this.addressInfo = null;
+  }
 }
