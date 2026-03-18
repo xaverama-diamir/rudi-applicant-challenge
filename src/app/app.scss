@@ -44,6 +44,17 @@
     background: #1976d2;
     color: white;
   }
+
+  &.blocked {
+    cursor: not-allowed;
+    color: #bbb;
+
+    &:hover {
+      background: transparent;
+      color: #bbb;
+      cursor: not-allowed;
+    }
+  }
 }
 
 .step-divider {

@@ -5,9 +5,9 @@
 <nav class="stepper">
   <a routerLink="/step-1" routerLinkActive="active" class="step">Step 1</a>
   <span class="step-divider"></span>
-  <a routerLink="/step-2" routerLinkActive="active" class="step">Step 2</a>
+  <a routerLink="/step-2" routerLinkActive="active" class="step" [class.blocked]="!wizardService.isStepOneComplete()">Step 2</a>
   <span class="step-divider"></span>
-  <a routerLink="/summary" routerLinkActive="active" class="step">Summary</a>
+  <a routerLink="/summary" routerLinkActive="active" class="step" [class.blocked]="!wizardService.isStepTwoComplete()">Summary</a>
 </nav>
 
 <main class="main-content">
