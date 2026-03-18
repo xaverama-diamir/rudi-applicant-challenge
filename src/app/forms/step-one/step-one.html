@@ -13,6 +13,7 @@
       >
       <div class="error-message" *ngIf="firstName?.invalid && firstName?.touched">
         <span *ngIf="firstName?.errors?.['required']">First name is required</span>
+        <span *ngIf="firstName?.errors?.['pattern']">First name is not valid</span>
       </div>
     </div>
 
@@ -27,6 +28,7 @@
       >
       <div class="error-message" *ngIf="lastName?.invalid && lastName?.touched">
         <span *ngIf="lastName?.errors?.['required']">Last name is required</span>
+        <span *ngIf="lastName?.errors?.['pattern']">Last name is not valid</span>
       </div>
     </div>
 
