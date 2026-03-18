@@ -14,12 +14,12 @@ import { CommonModule } from '@angular/common';
 export class StepTwo implements OnInit {
   addressInfoForm!: FormGroup;
   countries = [
-    'United States',
+    'Austria',
     'Canada',
-    'United Kingdom',
-    'Germany',
     'France',
-    'Australia',
+    'Germany',
+    'United Kingdom',
+    'United States',
     'Other'
   ];
 
