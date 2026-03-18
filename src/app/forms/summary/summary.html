@@ -1,4 +1,29 @@
-<div class="step-placeholder">
+<div class="summary-page">
   <h2>Summary</h2>
-  <p>Display the collected form data here.</p>
+  <div *ngIf="personalInfo" class="summary-card">
+    <h3>Personal Information</h3>
+    <ul>
+      <li><strong>First Name:</strong> {{ personalInfo.firstName }}</li>
+      <li><strong>Last Name:</strong> {{ personalInfo.lastName }}</li>
+      <li><strong>Email:</strong> {{ personalInfo.email }}</li>
+    </ul>
+    <div class="summary-actions">
+      <button (click)="editStep(1)">Edit</button>
+    </div>
+  </div>
+  <div *ngIf="addressInfo" class="summary-card">
+    <h3>Address</h3>
+    <ul>
+      <li><strong>Street:</strong> {{ addressInfo.street }}</li>
+      <li><strong>City:</strong> {{ addressInfo.city }}</li>
+      <li><strong>Zip Code:</strong> {{ addressInfo.zipCode }}</li>
+      <li><strong>Country:</strong> {{ addressInfo.country === 'Other' ? addressInfo.otherCountry : addressInfo.country }}</li>
+    </ul>
+    <div class="summary-actions">
+      <button (click)="editStep(2)">Edit</button>
+    </div>
+  </div>
+  <div class="summary-actions">
+    <button (click)="startOver()">Start Over</button>
+  </div>
 </div>
